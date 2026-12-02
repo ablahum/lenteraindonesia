@@ -1,0 +1,31 @@
+{
+  "name": "lenteraindonesia",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "format": "prettier --write .",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@nanostores/persistent": "^0.10.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "gsap": "^3.15.1",
+    "nanostores": "^0.10.3",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.160.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.160.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^0.12.3",
+    "prettier-plugin-tailwindcss": "^0.5.14"
+  }
+}

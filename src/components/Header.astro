@@ -1,0 +1,183 @@
+---
+import WhatsAppButton from './WhatsAppButton.astro'
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md transition-all duration-300"
+  id="mainHeader"
+>
+  <div
+    class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+  >
+    <!-- Logo Brand -->
+    <a
+      href="#beranda"
+      class="group flex cursor-pointer items-center gap-3.5"
+      aria-label="Lentera Indonesia Beranda"
+    >
+      <img
+        src="/logo.png"
+        alt="Logo Lentera Indonesia"
+        class="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105"
+        style="filter: drop-shadow(0 0 12px rgba(213, 167, 44, 0.3));"
+        width="40"
+        height="40"
+      />
+      <div>
+        <span
+          class="block text-xl font-black leading-none tracking-tight text-slate-900"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+          >LENTERA</span
+        >
+        <span
+          class="mt-1 block text-[10px] font-semibold uppercase tracking-[0.22em]"
+          style="color: #D5A72C;">Indonesia</span
+        >
+      </div>
+    </a>
+
+    <!-- Menu Desktop -->
+    <nav
+      class="hidden items-center gap-7 text-xs font-semibold uppercase tracking-wider text-slate-600 lg:flex"
+    >
+      <a
+        href="#beranda"
+        class="cursor-pointer py-2 transition-colors hover:text-[#D5A72C]"
+        >Beranda</a
+      >
+      <a
+        href="#tentang"
+        class="cursor-pointer py-2 transition-colors hover:text-[#D5A72C]"
+        >Tentang</a
+      >
+      <a
+        href="#layanan"
+        class="cursor-pointer py-2 transition-colors hover:text-[#D5A72C]"
+        >3 Layanan</a
+      >
+      <a
+        href="#etika"
+        class="cursor-pointer py-2 transition-colors hover:text-[#D5A72C]"
+        >Komitmen Etika</a
+      >
+      <a href="#alur" class="cursor-pointer py-2 transition-colors hover:text-[#D5A72C]"
+        >Alur Kerjasama</a
+      >
+      <a
+        href="#kontak"
+        class="cursor-pointer py-2 transition-colors hover:text-[#D5A72C]"
+        >Kontak & Lokasi</a
+      >
+    </nav>
+
+    <!-- Aksi -->
+    <div class="hidden items-center gap-3 sm:flex">
+      <button
+        type="button"
+        id="openWaModalBtn"
+        class="flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all"
+        style="background-color: #D5A72C; color: #07090E;"
+      >
+        <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.95L.05 24l6.28-1.65a11.91 11.91 0 0 0 5.74 1.46h.01C18.65 23.81 24 18.46 24 11.88a11.8 11.8 0 0 0-3.48-8.4ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.22-3.73.98 1-3.64-.24-.37a9.88 9.88 0 1 1 8.38 4.63Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"
+          ></path>
+        </svg>
+        <span>Konsultasi Cepat</span>
+      </button>
+    </div>
+
+    <!-- Tombol Menu Mobile -->
+    <div class="flex items-center gap-2 lg:hidden">
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="cursor-pointer rounded-lg border border-slate-200 bg-slate-100 p-2 text-slate-700 hover:text-[#D5A72C]"
+        aria-label="Buka Menu Navigasi"
+        aria-expanded="false"
+      >
+        <svg
+          class="h-6 w-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu Mobile Drawer -->
+  <div
+    id="mobileNavMenu"
+    class="hidden space-y-4 border-b border-slate-200 bg-white/98 px-6 py-6 shadow-2xl backdrop-blur-xl lg:hidden"
+  >
+    <nav
+      class="flex flex-col space-y-3 text-sm font-semibold uppercase tracking-wider text-slate-700"
+    >
+      <a href="#beranda" class="mobile-nav-link py-2 hover:text-[#D5A72C]">Beranda</a>
+      <a href="#tentang" class="mobile-nav-link py-2 hover:text-[#D5A72C]">Tentang</a>
+      <a href="#layanan" class="mobile-nav-link py-2 hover:text-[#D5A72C]"
+        >3 Layanan (LSI, LRA, LLC)</a
+      >
+      <a href="#etika" class="mobile-nav-link py-2 hover:text-[#D5A72C]">Komitmen Etika</a>
+      <a href="#alur" class="mobile-nav-link py-2 hover:text-[#D5A72C]">Alur Kerjasama</a>
+      <a href="#kontak" class="mobile-nav-link py-2 hover:text-[#D5A72C]">Kontak & Lokasi</a>
+    </nav>
+    <div
+      class="flex flex-col gap-3 border-t border-slate-200 pt-4"
+    >
+      <button
+        type="button"
+        id="openWaModalBtnMobile"
+        class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-3 text-center text-xs font-bold uppercase tracking-wider"
+        style="background-color: #D5A72C; color: #07090E;"
+      >
+        <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.95L.05 24l6.28-1.65a11.91 11.91 0 0 0 5.74 1.46h.01C18.65 23.81 24 18.46 24 11.88a11.8 11.8 0 0 0-3.48-8.4ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.22-3.73.98 1-3.64-.24-.37a9.88 9.88 0 1 1 8.38 4.63Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"
+          ></path>
+        </svg>
+        <span>Pilih Layanan via WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Mobile nav toggle
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn')
+  const mobileNavMenu = document.getElementById('mobileNavMenu')
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link')
+
+  function toggleMobileNav() {
+    if (mobileNavMenu) {
+      const isHidden = mobileNavMenu.classList.contains('hidden')
+      if (isHidden) {
+        mobileNavMenu.classList.remove('hidden')
+        mobileMenuBtn?.setAttribute('aria-expanded', 'true')
+      } else {
+        mobileNavMenu.classList.add('hidden')
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false')
+      }
+    }
+  }
+
+  mobileMenuBtn?.addEventListener('click', toggleMobileNav)
+
+  // Close mobile menu when clicking nav links
+  mobileNavLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (mobileNavMenu) {
+        mobileNavMenu.classList.add('hidden')
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false')
+      }
+    })
+  })
+</script>

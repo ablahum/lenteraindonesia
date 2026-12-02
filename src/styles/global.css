@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+
+/* Tailwind v4 CSS-based configuration */
+@theme {
+  /* Custom Colors */
+  --color-obsidian: #07090e;
+  --color-deepspace: #0b0f19;
+  --color-surface: #121826;
+  --color-surface-hover: #1a2338;
+  
+  --color-gold: #d5a72c;
+  --color-gold-light: #f3d66b;
+  --color-gold-dark: #a67f1a;
+  
+  --color-lsi: #0ea5e9;
+  --color-lsi-subtle: #0284c7;
+  
+  --color-lra: #d5a72c;
+  --color-lra-subtle: #b88b1c;
+  
+  --color-llc: #10b981;
+  --color-llc-subtle: #059669;
+
+  /* Font Families */
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #ffffff; /* Pure white for light mode like PHP */
+    color: rgb(30 41 59); /* slate-800 */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-obsidian);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  /* Focus indicators untuk accessibility (WCAG AA) */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Custom color utilities */
+  .bg-obsidian {
+    background-color: var(--color-obsidian);
+  }
+  
+  .bg-deepspace {
+    background-color: var(--color-deepspace);
+  }
+  
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+  
+  .bg-surface-hover {
+    background-color: var(--color-surface-hover);
+  }
+  
+  /* Background with opacity */
+  .bg-obsidian\/85 {
+    background-color: rgba(7, 9, 14, 0.85);
+  }
+  
+  .bg-obsidian\/80 {
+    background-color: rgba(7, 9, 14, 0.8);
+  }
+  
+  .bg-deepspace\/95 {
+    background-color: rgba(11, 15, 25, 0.95);
+  }
+  
+  .bg-deepspace\/70 {
+    background-color: rgba(11, 15, 25, 0.7);
+  }
+  
+  .bg-deepspace\/60 {
+    background-color: rgba(11, 15, 25, 0.6);
+  }
+  
+  .bg-surface\/80 {
+    background-color: rgba(18, 24, 38, 0.8);
+  }
+  
+  .bg-surface\/70 {
+    background-color: rgba(18, 24, 38, 0.7);
+  }
+  
+  .bg-surface\/60 {
+    background-color: rgba(18, 24, 38, 0.6);
+  }
+  
+  /* Text colors */
+  .text-gold {
+    color: var(--color-gold);
+  }
+  
+  .text-lsi {
+    color: var(--color-lsi);
+  }
+  
+  .text-lra {
+    color: var(--color-lra);
+  }
+  
+  .text-llc {
+    color: var(--color-llc);
+  }
+  
+  /* Border colors */
+  .border-gold {
+    border-color: var(--color-gold);
+  }
+  
+  .border-lsi {
+    border-color: var(--color-lsi);
+  }
+  
+  .border-lra {
+    border-color: var(--color-lra);
+  }
+  
+  .border-llc {
+    border-color: var(--color-llc);
+  }
+  
+  /* Hover colors */
+  .hover\:bg-gold:hover {
+    background-color: var(--color-gold);
+  }
+  
+  .hover\:text-gold:hover {
+    color: var(--color-gold);
+  }
+  
+  .hover\:border-gold:hover {
+    border-color: var(--color-gold);
+  }
+
+  /* Gradien teks untuk aksen visual */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #b45309 0%, #d5a72c 50%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-lsi {
+    background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 60%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-llc {
+    background: linear-gradient(135deg, #047857 0%, #10b981 60%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Kartu dengan efek tilt 3D interaktif */
+  .tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, border-color 0.3s ease;
+    perspective: 1000px;
+  }
+}
+
+/* Container canvas Three.js latar belakang hero */
+#threeCanvasContainer {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+/* Container 3D untuk LSI, LRA, LLC sections */
+#lsi3dContainer,
+#lra3dContainer,
+#llc3dContainer {
+  width: 100%;
+  height: 100%;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

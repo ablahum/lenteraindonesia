@@ -1,0 +1,38 @@
+---
+import '../styles/global.css'
+
+export interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = 'Lentera Indonesia - Riset, Statistik, dan Pendidikan Terpadu',
+  description = 'Lentera Indonesia menaungi 3 layanan unggulan: Lentera Statistics Indonesia (LSI), Lentera Research Academy (LRA), dan Lentera Learning Center (LLC).',
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/logo.png" />
+
+    <!-- Preconnect Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Three.js via CDN for 3D visualizations -->
+    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
