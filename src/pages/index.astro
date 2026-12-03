@@ -254,7 +254,7 @@ const currentYear = new Date().getFullYear()
               <div class="lg:col-span-5 space-y-4">
                 <!-- Visualizer 3D Laboratorium Data LSI -->
                 <div class="relative rounded-2xl overflow-hidden border border-lsi/40 bg-slate-100 shadow-xl group">
-                  <div id="lsi3dContainer" class="w-full h-72 sm:h-80 relative cursor-grab active:cursor-grabbing"></div>
+                  <div id="lsi3dContainer" class="w-full h-72 sm:h-80 relative cursor-grab active:cursor-grabbing" style="width: 400px; height: 320px;"></div>
                   <div class="absolute top-3 left-3 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-lsi/30 pointer-events-none shadow-sm">
                     <span class="w-2 h-2 rounded-full bg-lsi animate-pulse"></span>
                     <span class="text-[10px] font-bold text-slate-800 uppercase tracking-wider">3D Regresi &amp; Scatter Plot &bull; Geser untuk Putar</span>
@@ -837,7 +837,11 @@ const currentYear = new Date().getFullYear()
         </div>
       </div>
     </section>
-  </main>
+  
+
+
+
+</main>
 
   <!-- Footer -->
   <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 pt-16 pb-12 relative z-20 text-xs">
@@ -969,180 +973,225 @@ const currentYear = new Date().getFullYear()
       </a>
     </div>
   </div>
-</BaseLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <script is:inline>
-  // ============================================================
-  // Three.js 3D Scene Initializations (run immediately)
-  // THREE is loaded in BaseLayout head, so it's ready by here
-  // ============================================================
-
-  // Hero 3D Scene: Inti Lentera dengan 3 satelit orbit layanan
-  if (typeof THREE !== 'undefined') {
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    // Hero 3D Scene
+    console.log("Window load fired, THREE:", typeof THREE, "container:", document.getElementById('threeCanvasContainer'));
+  (function initHeroScene() {
     const container = document.getElementById('threeCanvasContainer');
-    if (container) {
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(55, container.clientWidth / container.clientHeight, 0.1, 1000);
-      camera.position.set(0, 0, 18);
+    console.log("Hero container:", container, "dimensions:", container?.clientWidth, container?.clientHeight);
+    if (!container || typeof THREE === 'undefined') return;
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(container.clientWidth, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      container.appendChild(renderer.domElement);
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || window.innerHeight;
 
-      // Pencahayaan
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
-      scene.add(ambientLight);
-      const pointLight = new THREE.PointLight(0xd5a72c, 3, 50);
-      pointLight.position.set(5, 5, 10);
-      scene.add(pointLight);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 1000);
+    camera.position.set(0, 0, 18);
 
-      const rootGroup = new THREE.Group();
-      scene.add(rootGroup);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
 
-      // Inti emas utama
-      const coreGeometry = new THREE.IcosahedronGeometry(2.8, 1);
-      const coreMaterial = new THREE.MeshStandardMaterial({
-        color: 0xd5a72c,
-        roughness: 0.25,
-        metalness: 0.8,
-        wireframe: false
-      });
-      const coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
-      rootGroup.add(coreMesh);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
+    scene.add(ambientLight);
+    const pointLight = new THREE.PointLight(0xd5a72c, 3, 50);
+    pointLight.position.set(5, 5, 10);
+    scene.add(pointLight);
 
-      const coreWireGeo = new THREE.IcosahedronGeometry(2.9, 1);
-      const coreWireMat = new THREE.MeshBasicMaterial({ color: 0xffe680, wireframe: true, transparent: true, opacity: 0.35 });
-      const coreWire = new THREE.Mesh(coreWireGeo, coreWireMat);
-      rootGroup.add(coreWire);
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
 
-      // Satelit 3 Pilar: LSI (Biru Langit), LRA (Emas), LLC (Hijau Zamrud)
-      const satellites = [
-        { color: 0x0ea5e9, radius: 6.2, speed: 0.012, size: 0.75, name: 'lsi', angle: 0 },
-        { color: 0xd5a72c, radius: 8.5, speed: 0.008, size: 0.85, name: 'lra', angle: (Math.PI * 2) / 3 },
-        { color: 0x10b981, radius: 10.8, speed: 0.006, size: 0.8, name: 'llc', angle: (Math.PI * 4) / 3 }
-      ];
+    const coreGeometry = new THREE.IcosahedronGeometry(2.8, 1);
+    const coreMaterial = new THREE.MeshStandardMaterial({ color: 0xd5a72c, roughness: 0.25, metalness: 0.8 });
+    const coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
+    rootGroup.add(coreMesh);
 
-      const satGroup = new THREE.Group();
-      rootGroup.add(satGroup);
+    const coreWireGeo = new THREE.IcosahedronGeometry(2.9, 1);
+    const coreWireMat = new THREE.MeshBasicMaterial({ color: 0xffe680, wireframe: true, transparent: true, opacity: 0.35 });
+    const coreWire = new THREE.Mesh(coreWireGeo, coreWireMat);
+    rootGroup.add(coreWire);
 
-      satellites.forEach(sat => {
-        const ringGeo = new THREE.RingGeometry(sat.radius - 0.03, sat.radius + 0.03, 64);
-        const ringMat = new THREE.MeshBasicMaterial({ color: sat.color, side: THREE.DoubleSide, transparent: true, opacity: 0.25 });
-        const orbitRing = new THREE.Mesh(ringGeo, ringMat);
-        orbitRing.rotation.x = Math.PI / 2.3;
-        satGroup.add(orbitRing);
+    const satellites = [
+      { color: 0x0ea5e9, radius: 6.2, speed: 0.012, size: 0.75, angle: 0, name: 'lsi', sectionId: 'layanan-lsi' },
+      { color: 0xd5a72c, radius: 8.5, speed: 0.008, size: 0.85, angle: (Math.PI * 2) / 3, name: 'lra', sectionId: 'layanan-lra' },
+      { color: 0x10b981, radius: 10.8, speed: 0.006, size: 0.8, angle: (Math.PI * 4) / 3, name: 'llc', sectionId: 'layanan-llc' }
+    ];
 
-        const nodeGeo = new THREE.DodecahedronGeometry(sat.size, 0);
-        const nodeMat = new THREE.MeshStandardMaterial({
-          color: sat.color,
-          roughness: 0.2,
-          metalness: 0.7,
-          emissive: sat.color,
-          emissiveIntensity: 0.3
-        });
-        const node = new THREE.Mesh(nodeGeo, nodeMat);
-        satGroup.add(node);
-        sat.node = node;
-      });
+    const satGroup = new THREE.Group();
+    rootGroup.add(satGroup);
 
-      // Partikel latar belakang menyerupai taburan bintang
-      const particleCount = 200;
-      const particleGeo = new THREE.BufferGeometry();
-      const positions = new Float32Array(particleCount * 3);
-      for (let i = 0; i < particleCount * 3; i += 3) {
-        positions[i] = (Math.random() - 0.5) * 55;
-        positions[i + 1] = (Math.random() - 0.5) * 35;
-        positions[i + 2] = (Math.random() - 0.5) * 30 - 5;
-      }
-      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const particleMat = new THREE.PointsMaterial({ color: 0xd5a72c, size: 0.12, transparent: true, opacity: 0.5 });
-      const particleSystem = new THREE.Points(particleGeo, particleMat);
-      scene.add(particleSystem);
+    satellites.forEach(sat => {
+      const ringGeo = new THREE.RingGeometry(sat.radius - 0.03, sat.radius + 0.03, 64);
+      const ringMat = new THREE.MeshBasicMaterial({ color: sat.color, side: THREE.DoubleSide, transparent: true, opacity: 0.25 });
+      const orbitRing = new THREE.Mesh(ringGeo, ringMat);
+      orbitRing.rotation.x = Math.PI / 2.3;
+      satGroup.add(orbitRing);
 
-      // Interaksi geser mouse dan layar sentuh
-      let isDragging = false;
-      let previousMousePos = { x: 0, y: 0 };
-      container.addEventListener('mousedown', (e) => { isDragging = true; previousMousePos = { x: e.clientX, y: e.clientY }; });
-      window.addEventListener('mouseup', () => { isDragging = false; });
-      window.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        const deltaX = e.clientX - previousMousePos.x;
-        const deltaY = e.clientY - previousMousePos.y;
-        rootGroup.rotation.y += deltaX * 0.005;
-        rootGroup.rotation.x += deltaY * 0.005;
-        previousMousePos = { x: e.clientX, y: e.clientY };
-      });
+      const nodeGeo = new THREE.DodecahedronGeometry(sat.size, 0);
+      const nodeMat = new THREE.MeshStandardMaterial({ color: sat.color, roughness: 0.2, metalness: 0.7, emissive: sat.color, emissiveIntensity: 0.3 });
+      const node = new THREE.Mesh(nodeGeo, nodeMat);
+      satGroup.add(node);
+      sat.node = node;
+    });
 
-      container.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-          isDragging = true;
-          previousMousePos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-        }
-      }, { passive: true });
-      window.addEventListener('touchend', () => { isDragging = false; });
-      window.addEventListener('touchmove', (e) => {
-        if (!isDragging || e.touches.length !== 1) return;
-        const deltaX = e.touches[0].clientX - previousMousePos.x;
-        const deltaY = e.touches[0].clientY - previousMousePos.y;
-        rootGroup.rotation.y += deltaX * 0.005;
-        rootGroup.rotation.x += deltaY * 0.005;
-        previousMousePos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-      }, { passive: true });
-
-      let isHeroVisible = true;
-      const heroObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => isHeroVisible = entry.isIntersecting);
-      }, { threshold: 0.05 });
-      heroObserver.observe(container);
-
-      function animateHero() {
-        requestAnimationFrame(animateHero);
-        if (!isHeroVisible) return;
-
-        if (!isDragging) {
-          rootGroup.rotation.y += 0.003;
-          rootGroup.rotation.x = Math.sin(Date.now() * 0.0004) * 0.1;
-        }
-
-        coreMesh.rotation.y += 0.008;
-        coreWire.rotation.y -= 0.005;
-
-        satellites.forEach(sat => {
-          sat.angle += sat.speed;
-          sat.node.position.x = Math.cos(sat.angle) * sat.radius;
-          sat.node.position.y = Math.sin(sat.angle) * (sat.radius * 0.42);
-          sat.node.position.z = Math.sin(sat.angle) * (sat.radius * 0.9);
-          sat.node.rotation.x += 0.015;
-          sat.node.rotation.y += 0.02;
-        });
-
-        particleSystem.rotation.y += 0.0004;
-        renderer.render(scene, camera);
-      }
-      animateHero();
-
-      window.addEventListener('resize', () => {
-        if (!container) return;
-        camera.aspect = container.clientWidth / container.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(container.clientWidth, container.clientHeight);
-      });
+    const particleCount = 200;
+    const particleGeo = new THREE.BufferGeometry();
+    const positions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount * 3; i += 3) {
+      positions[i] = (Math.random() - 0.5) * 55;
+      positions[i + 1] = (Math.random() - 0.5) * 35;
+      positions[i + 2] = (Math.random() - 0.5) * 30 - 5;
     }
-  }
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const particleMat = new THREE.PointsMaterial({ color: 0xd5a72c, size: 0.12, transparent: true, opacity: 0.5 });
+    const particleSystem = new THREE.Points(particleGeo, particleMat);
+    scene.add(particleSystem);
 
-  // LSI 3D Scene: Laboratorium Analisis Data, Regresi & SEM 3D
+    // Raycaster for click detection on satellites
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    const satelliteNodes = satellites.map(sat => sat.node);
+
+    // Focus on service function - scrolls to the corresponding section
+    window.focusOnService = function(serviceName) {
+      const targetId = serviceName.startsWith('layanan-') ? serviceName : 'layanan-' + serviceName;
+      const shortName = serviceName.replace('layanan-', '');
+      const section = document.getElementById(targetId);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const tabBtn = document.getElementById('tab-' + shortName);
+        if (tabBtn && typeof filterServiceTab === 'function') {
+          filterServiceTab(shortName);
+        }
+      }
+    };
+
+    // Click handler for satellite nodes
+    function onClick(event) {
+      // Don't trigger if dragging
+      if (isDragging) return;
+      
+      const rect = container.getBoundingClientRect();
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      
+      raycaster.setFromCamera(mouse, camera);
+      const intersects = raycaster.intersectObjects(satelliteNodes);
+      
+      if (intersects.length > 0) {
+        const clickedNode = intersects[0].object;
+        const sat = satellites.find(s => s.node === clickedNode);
+        if (sat && sat.sectionId) {
+          window.focusOnService(sat.sectionId);
+        }
+      }
+    }
+    
+    container.addEventListener('click', onClick);
+
+    // Touch click handler
+    function onTouchEnd(event) {
+      if (isDragging) return;
+      if (event.changedTouches.length === 1) {
+        const touch = event.changedTouches[0];
+        const rect = container.getBoundingClientRect();
+        mouse.x = ((touch.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((touch.clientY - rect.top) / rect.height) * 2 + 1;
+        
+        raycaster.setFromCamera(mouse, camera);
+        const intersects = raycaster.intersectObjects(satelliteNodes);
+        
+        if (intersects.length > 0) {
+          const clickedNode = intersects[0].object;
+          const sat = satellites.find(s => s.node === clickedNode);
+          if (sat && sat.sectionId) {
+            window.focusOnService(sat.sectionId);
+          }
+        }
+      }
+    }
+    container.addEventListener('touchend', onTouchEnd);
+
+    let isDragging = false;
+    let previousMousePos = { x: 0, y: 0 };
+    container.addEventListener('mousedown', (e) => { isDragging = true; previousMousePos = { x: e.clientX, y: e.clientY }; });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      rootGroup.rotation.y += (e.clientX - previousMousePos.x) * 0.005;
+      rootGroup.rotation.x += (e.clientY - previousMousePos.y) * 0.005;
+      previousMousePos = { x: e.clientX, y: e.clientY };
+    });
+
+    let isHeroVisible = true;
+    const heroObserver = new IntersectionObserver((entries) => { entries.forEach(entry => isHeroVisible = entry.isIntersecting); }, { threshold: 0.05 });
+    heroObserver.observe(container);
+
+    function animateHero() {
+      requestAnimationFrame(animateHero);
+      if (!isHeroVisible) return;
+      if (!isDragging) {
+        rootGroup.rotation.y += 0.003;
+        rootGroup.rotation.x = Math.sin(Date.now() * 0.0004) * 0.1;
+      }
+      coreMesh.rotation.y += 0.008;
+      coreWire.rotation.y -= 0.005;
+      satellites.forEach(sat => {
+        sat.angle += sat.speed;
+        sat.node.position.x = Math.cos(sat.angle) * sat.radius;
+        sat.node.position.y = Math.sin(sat.angle) * (sat.radius * 0.42);
+        sat.node.position.z = Math.sin(sat.angle) * (sat.radius * 0.9);
+        sat.node.rotation.x += 0.015;
+        sat.node.rotation.y += 0.02;
+      });
+      particleSystem.rotation.y += 0.0004;
+      renderer.render(scene, camera);
+    }
+    animateHero();
+
+    window.addEventListener('resize', () => {
+      if (!container) return;
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+  })();
+  }, 50);
+
+  // LSI 3D Scene
   (function initLsi3dScene() {
     const container = document.getElementById('lsi3dContainer');
     if (!container || typeof THREE === 'undefined') return;
 
+    const width = container.clientWidth || 400;
+    const height = container.clientHeight || 320;
+
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
     camera.position.set(5.5, 4.8, 7.8);
     camera.lookAt(0, 0.3, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
 
@@ -1158,14 +1207,12 @@ const currentYear = new Date().getFullYear()
     const mainGroup = new THREE.Group();
     scene.add(mainGroup);
 
-    // 1. Kisi bidang dasar dan sumbu koordinat kartesius X, Y, Z
     const gridHelper = new THREE.GridHelper(6, 6, 0x0ea5e9, 0x64748b);
     gridHelper.position.y = -1.2;
     mainGroup.add(gridHelper);
 
-    // Sumbu X, Y, Z dengan warna khas
     const createAxis = (start, end, colorHex) => {
-      const mat = new THREE.LineBasicMaterial({ color: colorHex, linewidth: 2 });
+      const mat = new THREE.LineBasicMaterial({ color: colorHex });
       const pts = [start, end];
       const geo = new THREE.BufferGeometry().setFromPoints(pts);
       return new THREE.Line(geo, mat);
@@ -1174,14 +1221,8 @@ const currentYear = new Date().getFullYear()
     mainGroup.add(createAxis(new THREE.Vector3(-3, -1.2, -3), new THREE.Vector3(-3, 2.5, -3), 0x10b981));
     mainGroup.add(createAxis(new THREE.Vector3(-3, -1.2, -3), new THREE.Vector3(-3, -1.2, 3.5), 0xf59e0b));
 
-    // 2. Permukaan regresi matematis 3D yang melengkung
-    const surfaceWidth = 4.2;
-    const surfaceHeight = 4.2;
-    const segments = 22;
-    const planeGeo = new THREE.PlaneGeometry(surfaceWidth, surfaceHeight, segments, segments);
+    const planeGeo = new THREE.PlaneGeometry(4.2, 4.2, 22, 22);
     planeGeo.rotateX(-Math.PI / 2);
-
-    // Mengatur elevasi tinggi setiap titik berdasarkan formula regresi non-linier
     const pos = planeGeo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
@@ -1191,752 +1232,48 @@ const currentYear = new Date().getFullYear()
     }
     planeGeo.computeVertexNormals();
 
-    const surfaceMat = new THREE.MeshStandardMaterial({
-      color: 0x0284c7,
-      roughness: 0.25,
-      metalness: 0.35,
-      transparent: true,
-      opacity: 0.55,
-      side: THREE.DoubleSide
-    });
-    const surfaceMesh = new THREE.Mesh(planeGeo, surfaceMat);
-    mainGroup.add(surfaceMesh);
-
-    const wireMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, wireframe: true, transparent: true, opacity: 0.35 });
-    const surfaceWire = new THREE.Mesh(planeGeo, wireMat);
-    mainGroup.add(surfaceWire);
-
-    // 3. Titik sebar sampel data empiris dengan garis residual
-    const scatterPoints = [];
-    const residualLinesGroup = new THREE.Group();
-    mainGroup.add(residualLinesGroup);
+    const surfaceMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.25, metalness: 0.35, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
+    mainGroup.add(new THREE.Mesh(planeGeo, surfaceMat));
 
     const sphereGeo = new THREE.SphereGeometry(0.08, 12, 12);
     for (let i = 0; i < 30; i++) {
       const sx = (Math.random() - 0.5) * 3.6;
       const sz = (Math.random() - 0.5) * 3.6;
       const regY = Math.sin(sx * 0.8) * Math.cos(sz * 0.8) * 0.65 + (sx * 0.18) - 0.2;
-      const residual = (Math.random() - 0.5) * 0.65;
-      const sy = regY + residual;
-
-      const sMat = new THREE.MeshStandardMaterial({
-        color: Math.abs(residual) < 0.2 ? 0x38bdf8 : 0x0ea5e9,
-        emissive: 0x0284c7,
-        emissiveIntensity: 0.4
-      });
-      const sMesh = new THREE.Mesh(sphereGeo, sMat);
+      const sy = regY + (Math.random() - 0.5) * 0.65;
+      const sMesh = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
       sMesh.position.set(sx, sy, sz);
       mainGroup.add(sMesh);
-      scatterPoints.push({ mesh: sMesh, basePos: { x: sx, y: sy, z: sz }, offset: Math.random() * Math.PI });
-
-      // Garis residual galat statistik untuk beberapa observasi
-      if (i % 3 === 0) {
-        const lineGeo = new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(sx, regY, sz),
-          new THREE.Vector3(sx, sy, sz)
-        ]);
-        const lineMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.5 });
-        const resLine = new THREE.Line(lineGeo, lineMat);
-        residualLinesGroup.add(resLine);
-      }
     }
 
-    // 4. Baris diagram kolom distribusi statistik
-    const barsGroup = new THREE.Group();
-    barsGroup.position.set(-1.8, -1.2, 1.8);
-    const barGeo = new THREE.BoxGeometry(0.24, 1, 0.24);
-    barGeo.translate(0, 0.5, 0);
-    const bars = [];
-    for (let bx = 0; bx < 3; bx++) {
-      for (let bz = 0; bz < 3; bz++) {
-        const bMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, metalness: 0.5, roughness: 0.3 });
-        const bMesh = new THREE.Mesh(barGeo, bMat);
-        bMesh.position.set(bx * 0.4, 0, bz * 0.4);
-        barsGroup.add(bMesh);
-        bars.push({ mesh: bMesh, phase: bx * 0.8 + bz * 0.5 });
-      }
-    }
-    mainGroup.add(barsGroup);
-
-    // 5. Cincin model jalur konstruk SEM
-    const semOrbitGeo = new THREE.TorusGeometry(3.3, 0.025, 12, 64);
-    const semOrbitMat = new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.4 });
-    const semOrbit = new THREE.Mesh(semOrbitGeo, semOrbitMat);
-    semOrbit.rotation.x = Math.PI / 2.5;
-    mainGroup.add(semOrbit);
-
-    // Interaksi rotasi mouse dan sentuhan
     let isDragging = false;
     let prevMouse = { x: 0, y: 0 };
     container.addEventListener('mousedown', (e) => { isDragging = true; prevMouse = { x: e.clientX, y: e.clientY }; });
     window.addEventListener('mouseup', () => { isDragging = false; });
     window.addEventListener('mousemove', (e) => {
       if (!isDragging) return;
-      const dx = e.clientX - prevMouse.x;
-      const dy = e.clientY - prevMouse.y;
-      mainGroup.rotation.y += dx * 0.008;
-      mainGroup.rotation.x += dy * 0.008;
+      mainGroup.rotation.y += (e.clientX - prevMouse.x) * 0.008;
+      mainGroup.rotation.x += (e.clientY - prevMouse.y) * 0.008;
       prevMouse = { x: e.clientX, y: e.clientY };
     });
 
-    container.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) {
-        isDragging = true;
-        prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-      }
-    }, { passive: true });
-    window.addEventListener('touchend', () => { isDragging = false; });
-    window.addEventListener('touchmove', (e) => {
-      if (!isDragging || e.touches.length !== 1) return;
-      const dx = e.touches[0].clientX - prevMouse.x;
-      const dy = e.touches[0].clientY - prevMouse.y;
-      mainGroup.rotation.y += dx * 0.008;
-      mainGroup.rotation.x += dy * 0.008;
-      prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    }, { passive: true });
-
-    let isLsiVisible = false;
-    const lsiObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => isLsiVisible = entry.isIntersecting);
-    }, { threshold: 0.1 });
-    lsiObserver.observe(container);
-
-    let clock = 0;
     function animateLsi() {
       requestAnimationFrame(animateLsi);
-      if (!isLsiVisible) return;
-      clock += 0.025;
-
-      if (!isDragging) {
-        mainGroup.rotation.y += 0.004;
-      }
-
-      // Animasi berdenyut halus pada kolom frekuensi
-      bars.forEach(b => {
-        const height = Math.sin(clock + b.phase) * 0.4 + 0.8;
-        b.mesh.scale.y = Math.max(0.15, height);
-      });
-
-      // Osilasi lembut pada titik sebar
-      scatterPoints.forEach((sp, idx) => {
-        sp.mesh.position.y = sp.basePos.y + Math.sin(clock + sp.offset) * 0.04;
-      });
-
-      semOrbit.rotation.z += 0.006;
+      if (!isDragging) mainGroup.rotation.y += 0.004;
       renderer.render(scene, camera);
     }
     animateLsi();
 
     window.addEventListener('resize', () => {
       if (!container) return;
-      camera.aspect = container.clientWidth / container.clientHeight;
+      const w = container.clientWidth || 400;
+      const h = container.clientHeight || 320;
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setSize(w, h);
     });
   })();
-
-  // LRA 3D Scene: Monumen Naskah Disertasi, Topi Toga & Cincin Publikasi Scopus
-  (function initLra3dScene() {
-    const container = document.getElementById('lra3dContainer');
-    if (!container || typeof THREE === 'undefined') return;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
-    camera.position.set(0, 2.2, 8.5);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    container.appendChild(renderer.domElement);
-
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
-    scene.add(ambientLight);
-    const goldLight = new THREE.PointLight(0xd5a72c, 3.8, 25);
-    goldLight.position.set(3, 5, 5);
-    scene.add(goldLight);
-    const backLight = new THREE.PointLight(0xf3d66b, 2.2, 20);
-    backLight.position.set(-4, -2, 4);
-    scene.add(backLight);
-
-    const mainGroup = new THREE.Group();
-    scene.add(mainGroup);
-
-    // 1. Model Buku Tesis / Disertasi Hardcover Akademik
-    const bookGroup = new THREE.Group();
-    mainGroup.add(bookGroup);
-
-    // Sampul depan dan belakang (Warna Royal Navy Blue)
-    const coverMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
-      roughness: 0.35,
-      metalness: 0.4
-    });
-    const goldTrimMat = new THREE.MeshStandardMaterial({
-      color: 0xd5a72c,
-      metalness: 0.85,
-      roughness: 0.2
-    });
-
-    // Sampul tebal buku
-    const frontCoverGeo = new THREE.BoxGeometry(2.4, 3.2, 0.08);
-    const frontCover = new THREE.Mesh(frontCoverGeo, coverMat);
-    frontCover.position.set(0, 0, 0.28);
-    bookGroup.add(frontCover);
-
-    const backCover = new THREE.Mesh(frontCoverGeo, coverMat);
-    backCover.position.set(0, 0, -0.28);
-    bookGroup.add(backCover);
-
-    // Punggung buku (Spine)
-    const spineGeo = new THREE.BoxGeometry(0.12, 3.2, 0.62);
-    const spine = new THREE.Mesh(spineGeo, coverMat);
-    spine.position.set(-1.24, 0, 0);
-    bookGroup.add(spine);
-
-    // Garis emas timbul pada punggung buku
-    for (let rib = -1.1; rib <= 1.1; rib += 0.55) {
-      const ribGeo = new THREE.BoxGeometry(0.14, 0.05, 0.64);
-      const ribMesh = new THREE.Mesh(ribGeo, goldTrimMat);
-      ribMesh.position.set(-1.24, rib, 0);
-      bookGroup.add(ribMesh);
-    }
-
-    // Garis border emas di sampul depan
-    const frameGeo = new THREE.RingGeometry(0.8, 0.95, 4);
-    const frameMat = new THREE.MeshStandardMaterial({ color: 0xd5a72c, metalness: 0.8, roughness: 0.2, side: THREE.DoubleSide });
-    const frame = new THREE.Mesh(frameGeo, frameMat);
-    frame.position.set(0, 0.3, 0.33);
-    bookGroup.add(frame);
-
-    // Tumpukan lembaran halaman buku (Ivory Paper)
-    const pagesMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.8 });
-    const pagesGeo = new THREE.BoxGeometry(2.26, 3.08, 0.52);
-    const pages = new THREE.Mesh(pagesGeo, pagesMat);
-    pages.position.set(0.04, 0, 0);
-    bookGroup.add(pages);
-
-    // Pita pembatas buku sutra emas yang menjuntai
-    const ribbonMat = new THREE.MeshStandardMaterial({ color: 0xf3d66b, metalness: 0.6, roughness: 0.3 });
-    const ribbonGeo = new THREE.BoxGeometry(0.18, 1.8, 0.02);
-    const ribbon = new THREE.Mesh(ribbonGeo, ribbonMat);
-    ribbon.position.set(0.3, -1.2, 0.31);
-    ribbon.rotation.z = -0.08;
-    bookGroup.add(ribbon);
-
-    // 2. Model Topi Toga Wisuda (Mortarboard) di Sisi Buku
-    const togaGroup = new THREE.Group();
-    togaGroup.position.set(0.2, 1.7, 0.5);
-    togaGroup.rotation.x = 0.2;
-    togaGroup.rotation.y = 0.3;
-
-    // Papan datar persegi topi toga
-    const boardGeo = new THREE.BoxGeometry(1.6, 0.06, 1.6);
-    boardGeo.rotateY(Math.PI / 4);
-    const togaMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.3 });
-    const board = new THREE.Mesh(boardGeo, togaMat);
-    togaGroup.add(board);
-
-    // Songkok topi toga di bawah papan
-    const capGeo = new THREE.CylinderGeometry(0.55, 0.65, 0.35, 16);
-    const cap = new THREE.Mesh(capGeo, togaMat);
-    cap.position.y = -0.2;
-    togaGroup.add(cap);
-
-    // Kancing emas tengah toga
-    const buttonGeo = new THREE.SphereGeometry(0.07, 12, 12);
-    const button = new THREE.Mesh(buttonGeo, goldTrimMat);
-    button.position.y = 0.05;
-    togaGroup.add(button);
-
-    // Tali kuncir emas yang menjuntai
-    const tasselGeo = new THREE.CylinderGeometry(0.015, 0.035, 0.85, 8);
-    const tassel = new THREE.Mesh(tasselGeo, goldTrimMat);
-    tassel.position.set(0.48, -0.38, 0.48);
-    tassel.rotation.z = 0.25;
-    togaGroup.add(tassel);
-
-    mainGroup.add(togaGroup);
-
-    // 3. Orbit Sitasi Scopus (Q1-Q4) dan SINTA (S1-S6)
-    const ringScopusGeo = new THREE.TorusGeometry(2.7, 0.025, 16, 80);
-    const ringScopusMat = new THREE.MeshBasicMaterial({ color: 0xf3d66b, transparent: true, opacity: 0.6 });
-    const ringScopus = new THREE.Mesh(ringScopusGeo, ringScopusMat);
-    ringScopus.rotation.x = Math.PI / 3;
-    mainGroup.add(ringScopus);
-
-    const ringSintaGeo = new THREE.TorusGeometry(3.3, 0.02, 16, 80);
-    const ringSintaMat = new THREE.MeshBasicMaterial({ color: 0xd5a72c, transparent: true, opacity: 0.45 });
-    const ringSinta = new THREE.Mesh(ringSintaGeo, ringSintaMat);
-    ringSinta.rotation.x = -Math.PI / 3.5;
-    ringSinta.rotation.y = Math.PI / 6;
-    mainGroup.add(ringSinta);
-
-    // Kristal indeks sitasi yang berputar pada orbit
-    const citationNodes = [];
-    const crystalGeo = new THREE.OctahedronGeometry(0.2, 0);
-    for (let c = 0; c < 4; c++) {
-      const cMat = new THREE.MeshStandardMaterial({
-        color: 0xf3d66b,
-        emissive: 0xd5a72c,
-        emissiveIntensity: 0.4,
-        metalness: 0.8,
-        roughness: 0.2
-      });
-      const cMesh = new THREE.Mesh(crystalGeo, cMat);
-      mainGroup.add(cMesh);
-      citationNodes.push({ mesh: cMesh, angle: (c / 4) * Math.PI * 2, radius: 2.7, orbit: ringScopus });
-    }
-
-    // 4. Gulungan Ijazah / Sertifikat Kehormatan
-    const scrollGroup = new THREE.Group();
-    scrollGroup.position.set(-1.6, -1.2, 0.8);
-    scrollGroup.rotation.z = 0.4;
-    scrollGroup.rotation.y = 0.5;
-    const scrollGeo = new THREE.CylinderGeometry(0.18, 0.18, 1.8, 16);
-    const scrollMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.6 });
-    const scroll = new THREE.Mesh(scrollGeo, scrollMat);
-    scrollGroup.add(scroll);
-
-    const sealBandGeo = new THREE.CylinderGeometry(0.19, 0.19, 0.2, 16);
-    const sealBandMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3 });
-    const sealBand = new THREE.Mesh(sealBandGeo, sealBandMat);
-    scrollGroup.add(sealBand);
-    mainGroup.add(scrollGroup);
-
-    // Interaksi rotasi mouse dan sentuhan
-    let isDragging = false;
-    let prevMouse = { x: 0, y: 0 };
-    container.addEventEventListener('mousedown', (e) => { isDragging = true; prevMouse = { x: e.clientX, y: e.clientY }; });
-    window.addEventListener('mouseup', () => { isDragging = false; });
-    window.addEventListener('mousemove', (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - prevMouse.x;
-      const dy = e.clientY - prevMouse.y;
-      mainGroup.rotation.y += dx * 0.008;
-      mainGroup.rotation.x += dy * 0.008;
-      prevMouse = { x: e.clientX, y: e.clientY };
-    });
-
-    container.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) {
-        isDragging = true;
-        prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-      }
-    }, { passive: true });
-    window.addEventListener('touchend', () => { isDragging = false; });
-    window.addEventListener('touchmove', (e) => {
-      if (!isDragging || e.touches.length !== 1) return;
-      const dx = e.touches[0].clientX - prevMouse.x;
-      const dy = e.touches[0].clientY - prevMouse.y;
-      mainGroup.rotation.y += dx * 0.008;
-      mainGroup.rotation.x += dy * 0.008;
-      prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    }, { passive: true });
-
-    let isLraVisible = false;
-    const lraObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => isLraVisible = entry.isIntersecting);
-    }, { threshold: 0.1 });
-    lraObserver.observe(container);
-
-    let clock = 0;
-    function animateLra() {
-      requestAnimationFrame(animateLra);
-      if (!isLraVisible) return;
-      clock += 0.02;
-
-      if (!isDragging) {
-        mainGroup.rotation.y += 0.005;
-      }
-
-      // Efek melayang perlahan pada buku dan toga
-      bookGroup.position.y = Math.sin(clock) * 0.1;
-      togaGroup.position.y = 1.7 + Math.sin(clock * 1.2) * 0.08;
-      togaGroup.rotation.y = 0.3 + Math.sin(clock * 0.8) * 0.05;
-
-      ringScopus.rotation.z += 0.008;
-      ringSinta.rotation.z -= 0.006;
-
-      citationNodes.forEach((cn) => {
-        cn.angle += 0.012;
-        cn.mesh.position.x = Math.cos(cn.angle) * cn.radius;
-        cn.mesh.position.y = Math.sin(cn.angle) * (cn.radius * 0.5);
-        cn.mesh.position.z = Math.sin(cn.angle) * (cn.radius * 0.86);
-        cn.mesh.rotation.x += 0.02;
-        cn.mesh.rotation.y += 0.03;
-      });
-
-      renderer.render(scene, camera);
-    }
-    animateLra();
-
-    window.addEventListener('resize', () => {
-      if (!container) return;
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    });
-  })();
-
-  // LLC 3D Scene: Kitab Terbuka di Rehal, Balok Belajar & Bintang Al-Qur'an
-  (function initLlc3dScene() {
-    const container = document.getElementById('llc3dContainer');
-    if (!container || typeof THREE === 'undefined') return;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
-    camera.position.set(0, 2.4, 8.4);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    container.appendChild(renderer.domElement);
-
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
-    scene.add(ambientLight);
-    const emeraldLight = new THREE.PointLight(0x10b981, 3.8, 25);
-    emeraldLight.position.set(0, 5, 5);
-    scene.add(emeraldLight);
-    const amberLight = new THREE.PointLight(0xf59e0b, 2.5, 20);
-    amberLight.position.set(4, -2, 3);
-    scene.add(amberLight);
-
-    const mainGroup = new THREE.Group();
-    scene.add(mainGroup);
-
-    // 1. Model Kitab / Buku Terbuka di Atas Rehal Kayu
-    const bookStandGroup = new THREE.Group();
-    mainGroup.add(bookStandGroup);
-
-    // Dudukan Rehal Kayu Tradisional (Interlocking X-Planks)
-    const woodMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.5, metalness: 0.1 });
-    const plankGeo = new THREE.BoxGeometry(2.8, 0.14, 1.4);
-    const plank1 = new THREE.Mesh(plankGeo, woodMat);
-    plank1.position.set(0, -0.6, 0);
-    plank1.rotation.z = Math.PI / 6;
-    bookStandGroup.add(plank1);
-
-    const plank2 = new THREE.Mesh(plankGeo, woodMat);
-    plank2.position.set(0, -0.6, 0);
-    plank2.rotation.z = -Math.PI / 6;
-    bookStandGroup.add(plank2);
-
-    // Lembaran halaman buku terbuka (Kiri dan Kanan)
-    const pageMat = new THREE.MeshStandardMaterial({
-      color: 0xfefce8,
-      roughness: 0.4,
-      metalness: 0.1
-    });
-    const openPageGeo = new THREE.BoxGeometry(1.25, 1.8, 0.06);
-
-    const leftPage = new THREE.Mesh(openPageGeo, pageMat);
-    leftPage.position.set(-0.62, 0, 0);
-    leftPage.rotation.y = Math.PI / 8;
-    leftPage.rotation.z = -0.05;
-    bookStandGroup.add(leftPage);
-
-    const rightPage = new THREE.Mesh(openPageGeo, pageMat);
-    rightPage.position.set(0.62, 0, 0);
-    rightPage.rotation.y = -Math.PI / 8;
-    rightPage.rotation.z = 0.05;
-    bookStandGroup.add(rightPage);
-
-    // Garis baris teks pada halaman buku
-    const lineMat = new THREE.MeshBasicMaterial({ color: 0xd97706, transparent: true, opacity: 0.4 });
-    for (let l = -0.6; l <= 0.6; l += 0.22) {
-      const lineGeo = new THREE.BoxGeometry(0.85, 0.02, 0.01);
-      const lineL = new THREE.Mesh(lineGeo, lineMat);
-      lineL.position.set(-0.62, l, 0.04);
-      lineL.rotation.y = Math.PI / 8;
-      bookStandGroup.add(lineL);
-
-      const lineR = new THREE.Mesh(lineGeo, lineMat);
-      lineR.position.set(0.62, l, 0.04);
-      lineR.rotation.y = -Math.PI / 8;
-      bookStandGroup.add(lineR);
-    }
-
-    // Punggung tengah buku
-    const spineGeo = new THREE.CylinderGeometry(0.08, 0.08, 1.85, 16);
-    const spineMat = new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.6, roughness: 0.3 });
-    const bookSpine = new THREE.Mesh(spineGeo, spineMat);
-    bookStandGroup.add(bookSpine);
-
-    // 2. Balok Belajar Edukatif SD, SMP, SMA yang Mengambang
-    const blocks = [];
-    const blockConfig = [
-      { name: 'SD', color: 0x0ea5e9, pos: new THREE.Vector3(-2.2, 0.8, 0.6), rot: 0.01 },
-      { name: 'SMP', color: 0x10b981, pos: new THREE.Vector3(2.2, 0.6, -0.4), rot: -0.01 },
-      { name: 'SMA', color: 0xf59e0b, pos: new THREE.Vector3(1.8, -0.8, 1.2), rot: 0.015 }
-    ];
-    const cubeGeo = new THREE.BoxGeometry(0.62, 0.62, 0.62);
-    blockConfig.forEach(cfg => {
-      const bMat = new THREE.MeshStandardMaterial({
-        color: cfg.color,
-        roughness: 0.25,
-        metalness: 0.6,
-        emissive: cfg.color,
-        emissiveIntensity: 0.25
-      });
-      const cube = new THREE.Mesh(cubeGeo, bMat);
-      cube.position.copy(cfg.pos);
-      mainGroup.add(cube);
-      blocks.push({ mesh: cube, config: cfg, baseY: cfg.pos.y });
-    });
-
-    // 3. Pensil Belajar Klasik Bersegi Enam
-    const pencilGroup = new THREE.Group();
-    pencilGroup.position.set(-1.4, -0.2, 1.2);
-    pencilGroup.rotation.z = -0.55;
-    pencilGroup.rotation.x = 0.3;
-
-    // Batang kayu kuning heksagonal
-    const bodyGeo = new THREE.CylinderGeometry(0.08, 0.08, 1.8, 6);
-    const bodyMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.4 });
-    const pencilBody = new THREE.Mesh(bodyGeo, bodyMat);
-    pencilGroup.add(pencilBody);
-
-    // Ujung serutan kayu kerucut
-    const tipWoodGeo = new THREE.ConeGeometry(0.08, 0.35, 6);
-    const tipWoodMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.6 });
-    const pencilWood = new THREE.Mesh(tipWoodGeo, tipWoodMat);
-    pencilWood.position.y = 1.05;
-    pencilGroup.add(pencilWood);
-
-    // Ujung mata pensil grafit hitam
-    const leadGeo = new THREE.ConeGeometry(0.03, 0.12, 6);
-    const leadMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.2 });
-    const pencilLead = new THREE.Mesh(leadGeo, leadMat);
-    pencilLead.position.y = 1.22;
-    pencilGroup.add(pencilLead);
-
-    // Cincin metal perak & penghapus merah muda
-    const ferruleGeo = new THREE.CylinderGeometry(0.085, 0.085, 0.16, 12);
-    const ferruleMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.2 });
-    const ferrule = new THREE.Mesh(ferruleGeo, ferruleMat);
-    ferrule.position.y = -0.98;
-    pencilGroup.add(ferrule);
-
-    const eraserGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.22, 12);
-    const eraserMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.7 });
-    const eraser = new THREE.Mesh(eraserGeo, eraserMat);
-    eraser.position.y = -1.17;
-    pencilGroup.add(eraser);
-
-    mainGroup.add(pencilGroup);
-
-    // 4. Bintang 8 Sudut Islami (Rub el Hizb) untuk Literasi Al-Qur'an
-    const starGroup = new THREE.Group();
-    starGroup.position.set(0, 1.8, 0);
-
-    const starSqGeo = new THREE.BoxGeometry(0.85, 0.85, 0.06);
-    const starMat = new THREE.MeshStandardMaterial({
-      color: 0x34d399,
-      emissive: 0x10b981,
-      emissiveIntensity: 0.6,
-      metalness: 0.5,
-      roughness: 0.2
-    });
-    const sq1 = new THREE.Mesh(starSqGeo, starMat);
-    const sq2 = new THREE.Mesh(starSqGeo, starMat);
-    sq2.rotation.z = Math.PI / 4;
-    starGroup.add(sq1);
-    starGroup.add(sq2);
-
-    // Permata bercahaya di tengah bintang
-    const gemGeo = new THREE.SphereGeometry(0.18, 16, 16);
-    const gemMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.8 });
-    const gem = new THREE.Mesh(gemGeo, gemMat);
-    starGroup.add(gem);
-    mainGroup.add(starGroup);
-
-    // 5. Partikel Percikan Ilmu Pengetahuan yang Naik Lembut
-    const sparkCount = 30;
-    const sparkGeo = new THREE.BufferGeometry();
-    const sparkPositions = new Float32Array(sparkCount * 3);
-    for (let i = 0; i < sparkCount * 3; i += 3) {
-      sparkPositions[i] = (Math.random() - 0.5) * 2.2;
-      sparkPositions[i + 1] = Math.random() * 2.5;
-      sparkPositions[i + 2] = (Math.random() - 0.5) * 1.5;
-    }
-    sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3));
-    const sparkMat = new THREE.PointsMaterial({ color: 0x6ee7b7, size: 0.09, transparent: true, opacity: 0.7 });
-    const sparkSystem = new THREE.Points(sparkGeo, sparkMat);
-    mainGroup.add(sparkSystem);
-
-    // Interaksi rotasi mouse dan sentuhan
-    let isDragging = false;
-    let prevMouse = { x: 0, y: 0 };
-    container.addEventListener('mousedown', (e) => { isDragging = true; prevMouse = { x: e.clientX, y: e.clientY }; });
-    window.addEventListener('mouseup', () => { isDragging = false; });
-    window.addEventListener('mousemove', (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - prevMouse.x;
-      const dy = e.clientY - prevMouse.y;
-      mainGroup.rotation.y += dx * 0.008;
-      mainGroup.rotation.x += dy * 0.008;
-      prevMouse = { x: e.clientX, y: e.clientY };
-    });
-
-    container.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) {
-        isDragging = true;
-        prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-      }
-    }, { passive: true });
-    window.addEventListener('touchend', () => { isDragging = false; });
-    window.addEventListener('touchmove', (e) => {
-      if (!isDragging || e.touches.length !== 1) return;
-      const dx = e.touches[0].clientX - prevMouse.x;
-      const dy = e.touches[0].clientY - prevMouse.y;
-      mainGroup.rotation.y += dx * 0.008;
-      mainGroup.rotation.x += dy * 0.008;
-      prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    }, { passive: true });
-
-    let isLlcVisible = false;
-    const llcObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => isLlcVisible = entry.isIntersecting);
-    }, { threshold: 0.1 });
-    llcObserver.observe(container);
-
-    let clock = 0;
-    function animateLlc() {
-      requestAnimationFrame(animateLlc);
-      if (!isLlcVisible) return;
-      clock += 0.02;
-
-      if (!isDragging) {
-        mainGroup.rotation.y += 0.005;
-      }
-
-      // Efek melayang kitab di atas rehal
-      bookStandGroup.position.y = Math.sin(clock) * 0.08;
-
-      // Rotasi bintang Al-Qur'an
-      starGroup.rotation.z += 0.01;
-      starGroup.position.y = 1.8 + Math.sin(clock * 1.5) * 0.1;
-
-      // Animasi berputar dan melayang balok SD, SMP, SMA
-      blocks.forEach((b, idx) => {
-        b.mesh.rotation.x += b.config.rot;
-        b.mesh.rotation.y += b.config.rot * 1.2;
-        b.mesh.position.y = b.baseY + Math.sin(clock + idx) * 0.12;
-      });
-
-      // Pergerakan lembut pensil
-      pencilGroup.rotation.z = -0.55 + Math.sin(clock * 0.8) * 0.06;
-
-      // Efek partikel ilmu yang naik
-      const pArr = sparkSystem.geometry.attributes.position.array;
-      for (let i = 1; i < sparkCount * 3; i += 3) {
-        pArr[i] += 0.015;
-        if (pArr[i] > 2.8) {
-          pArr[i] = 0;
-        }
-      }
-      sparkSystem.geometry.attributes.position.needsUpdate = true;
-
-      renderer.render(scene, camera);
-    }
-    animateLlc();
-
-    window.addEventListener('resize', () => {
-      if (!container) return;
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    });
-  })();
-
-  // ============================================================
-  // UI Event Handlers (need DOM ready)
-  // ============================================================
-  document.addEventListener('DOMContentLoaded', () => {
-    // Tab filter functionality
-    const tabButtons = document.querySelectorAll('.tab-button');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-
-    tabButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tab = btn.dataset.tab;
-        tabButtons.forEach(b => {
-          b.classList.remove('bg-[#D5A72C]', 'text-[#07090E]');
-          b.classList.add('text-slate-600', 'hover:text-slate-900');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('bg-[#D5A72C]', 'text-[#07090E]');
-        btn.classList.remove('text-slate-600', 'hover:text-slate-900');
-        btn.setAttribute('aria-selected', 'true');
-
-        tabPanels.forEach(panel => {
-          if (panel.id === `tab-content-${tab}`) {
-            panel.classList.remove('hidden');
-          } else {
-            panel.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // Mobile nav toggle
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileNavMenu = document.getElementById('mobileNavMenu');
-    if (mobileMenuBtn && mobileNavMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-        mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
-        mobileNavMenu.classList.toggle('hidden');
-      });
-    }
-
-    // WhatsApp Modal
-    const openWaModalHero = document.getElementById('openWaModalHero');
-    const waModal = document.getElementById('waModal');
-    const closeWaModal = document.getElementById('closeWaModal');
-
-    if (openWaModalHero && waModal && closeWaModal) {
-      openWaModalHero.addEventListener('click', () => {
-        waModal.classList.remove('hidden');
-        waModal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      });
-
-      closeWaModal.addEventListener('click', () => {
-        waModal.classList.add('hidden');
-        waModal.classList.remove('flex');
-        document.body.style.overflow = '';
-      });
-
-      waModal.addEventListener('click', (e) => {
-        if (e.target === waModal) {
-          waModal.classList.add('hidden');
-          waModal.classList.remove('flex');
-          document.body.style.overflow = '';
-        }
-      });
-    }
-
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const href = this.getAttribute('href');
-        if (href !== '#') {
-          const target = document.querySelector(href);
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth' });
-          }
-        }
-      });
-    });
-
-    // Focus on service from hero card clicks
-    window.focusOnService = function(serviceKey) {
-      const target = document.getElementById('layanan-' + serviceKey);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    };
-  });
+});
 </script>
+</BaseLayout>
+
